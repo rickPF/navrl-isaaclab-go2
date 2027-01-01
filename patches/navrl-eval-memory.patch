@@ -1,0 +1,186 @@
+diff --git a/isaac-training/training/cfg/train.yaml b/isaac-training/training/cfg/train.yaml
+index a5524ec..426cbc9 100644
+--- a/isaac-training/training/cfg/train.yaml
++++ b/isaac-training/training/cfg/train.yaml
+@@ -11,6 +11,10 @@ seed: 0
+ # Total Training Length
+ max_frame_num: 12e8 # max frame 
+ eval_interval: 1000 # evaluate the policy for every N training steps
++eval:
++  at_start: false # upstream also evaluated at training step 0
++  record_video: null # true / false / null (null: record only when headless=False)
++  empty_cache: true # torch.cuda.empty_cache() after each evaluation
+ save_interval: 1000
+ 
+ # Training Environment
+diff --git a/isaac-training/training/scripts/train.py b/isaac-training/training/scripts/train.py
+index 5c31587..9bfa830 100644
+--- a/isaac-training/training/scripts/train.py
++++ b/isaac-training/training/scripts/train.py
+@@ -11,7 +11,7 @@ from omni_drones.controllers import LeePositionController
+ from omni_drones.utils.torchrl.transforms import VelController, ravel_composite
+ from omni_drones.utils.torchrl import SyncDataCollector, EpisodeStats
+ from torchrl.envs.transforms import TransformedEnv, Compose
+-from utils import evaluate
++from utils import evaluate, gpu_memory_info
+ from torchrl.envs.utils import ExplorationType
+ 
+ 
+@@ -102,9 +102,9 @@ def main(cfg):
+             info.update(stats)
+ 
+         # Evaluate policy and log info
+-        if i % cfg.eval_interval == 0:
++        # eval.at_start=false skips the evaluation at step 0 (upstream always ran it)
++        if i % cfg.eval_interval == 0 and (i > 0 or cfg.eval.at_start):
+             print("[NavRL]: start evaluating policy at training step: ", i)
+-            env.enable_render(True)
+             env.eval()
+             eval_info = evaluate(
+                 env=transformed_env, 
+@@ -117,8 +117,15 @@ def main(cfg):
+             env.train()
+             env.reset()
+             info.update(eval_info)
++            if cfg.eval.empty_cache:
++                # give the memory cached during evaluation back to the driver,
++                # so that Isaac Sim / PhysX can use it
++                torch.cuda.empty_cache()
+             print("\n[NavRL]: evaluation done.")
+         
++        # GPU memory: PyTorch's share vs. the whole device (the rest is Isaac Sim / PhysX / renderer)
++        info.update(gpu_memory_info(cfg.device))
++
+         # Update wand info
+         run.log(info)
+ 
+diff --git a/isaac-training/training/scripts/utils.py b/isaac-training/training/scripts/utils.py
+index bcc8e6a..bd511df 100644
+--- a/isaac-training/training/scripts/utils.py
++++ b/isaac-training/training/scripts/utils.py
+@@ -157,6 +157,33 @@ def make_batch(tensordict: TensorDict, num_minibatches: int):
+     for indices in perm:
+         yield tensordict[indices]
+ 
++def gpu_memory_info(device) -> dict:
++    """GPU memory in GiB, to tell PyTorch's share from the rest of the process."""
++    gib = 1024 ** 3
++    free, total = torch.cuda.mem_get_info(device)
++    info = {
++        "mem/device_used_gib": (total - free) / gib,
++        "mem/torch_allocated_gib": torch.cuda.memory_allocated(device) / gib,
++        "mem/torch_reserved_gib": torch.cuda.memory_reserved(device) / gib,
++        "mem/torch_peak_allocated_gib": torch.cuda.max_memory_allocated(device) / gib,
++    }
++    torch.cuda.reset_peak_memory_stats(device)
++    return info
++
++
++def eval_records_video(cfg) -> bool:
++    """Whether evaluation renders frames and logs a video.
++
++    cfg.eval.record_video: true / false / null (null: only when headless=False).
++    Rendering needs extra VRAM, and the frames (960x720, about 1100 per evaluation)
++    are kept in host RAM until the video is logged.
++    """
++    record_video = cfg.get("eval", {}).get("record_video", None)
++    if record_video is None:
++        return not cfg.headless
++    return bool(record_video)
++
++
+ @torch.no_grad()
+ def evaluate(
+     env,
+@@ -165,51 +192,59 @@ def evaluate(
+     seed: int=0, 
+     exploration_type: ExplorationType=ExplorationType.MEAN
+ ):
+-
+-    env.enable_render(True)
++    record_video = eval_records_video(cfg)
++    env.enable_render(record_video)
+     env.eval()
+     env.set_seed(seed)
+ 
+-    render_callback = RenderCallback(interval=2)
+-    
++    render_callback = RenderCallback(interval=2) if record_video else None
++
++    # The original code called env.rollout(max_steps=max_episode_length) and
++    # stacked every step of every env on the GPU (num_envs x 2200 steps) only to
++    # read the stats of the first finished episode of each env. Here only those
++    # stats are kept, so the memory no longer grows with the episode length.
++    # Same result: an env that never finishes keeps the stats of step 0, as
++    # argmax over an all-False done did before.
++    first_stats = None
++    recorded = None
+     with set_exploration_type(exploration_type):
+-        trajs = env.rollout(
+-            max_steps=env.max_episode_length,
+-            policy=policy,
+-            callback=render_callback,
+-            auto_reset=True,
+-            break_when_any_done=False,
+-            return_contiguous=False,
+-        )
+-    # base_env.enable_render(not cfg.headless)
++        tensordict_ = env.reset()
++        for _ in range(env.max_episode_length):
++            tensordict_ = policy(tensordict_)
++            tensordict, tensordict_ = env.step_and_maybe_reset(tensordict_)
++            done = tensordict.get(("next", "done")).reshape(-1)
++            stats = tensordict.get(("next", "stats"))
++            if first_stats is None:
++                first_stats = stats.clone()
++                recorded = done.clone()
++            else:
++                new = done & ~recorded
++                if new.any():
++                    for key, value in stats.items(True, True):
++                        first_stats.get(key)[new] = value[new]
++                    recorded |= new
++            if render_callback is not None:
++                render_callback(env, tensordict)
++            del tensordict, stats
++            if bool(recorded.all()):
++                break
++
+     env.enable_render(not cfg.headless)
+     env.reset()
+-    
+-    done = trajs.get(("next", "done")) 
+-    first_done = torch.argmax(done.long(), dim=1).cpu() # idx of first done will be return for each trajs
+-
+-    def take_first_episode(tensor: torch.Tensor):
+-        indices = first_done.reshape(first_done.shape+(1,)*(tensor.ndim-2))
+-        return torch.take_along_dim(tensor, indices, dim=1).reshape(-1)
+-
+-    traj_stats = {
+-        k: take_first_episode(v)
+-        for k, v in trajs[("next", "stats")].cpu().items()
+-    }
+ 
+     info = {
+         "eval/stats." + k: torch.mean(v.float()).item() 
+-        for k, v in traj_stats.items()
++        for k, v in first_stats.cpu().items()
+     }
+ 
+     # log video
+-    info["recording"] = wandb.Video(
+-        render_callback.get_video_array(axes="t c h w"), 
+-        fps=0.5 / (cfg.sim.dt * cfg.sim.substeps), 
+-        format="mp4"
+-    )
++    if render_callback is not None and len(render_callback.frames) > 0:
++        info["recording"] = wandb.Video(
++            render_callback.get_video_array(axes="t c h w"), 
++            fps=0.5 / (cfg.sim.dt * cfg.sim.substeps), 
++            format="mp4"
++        )
+     env.train()
+-    # env.reset()
+ 
+     return info
+ 

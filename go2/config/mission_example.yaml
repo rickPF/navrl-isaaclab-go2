@@ -1,0 +1,27 @@
+# A round from the dock and back. The robot lies on the dock at the start.
+#
+# frame: dock  x points away from the dock into the room, y to the left when looking into the room. The robot measures
+#              where the dock is while it leaves it, and again each time it docks.
+# frame: odom  x, y in the frame of the odometry. Then dock.pose (x, y [m], heading [deg], roughly) is needed if the
+#              mission does not begin on the dock.
+frame: dock
+
+dock:
+  dictionary: APRILTAG_36h11
+  # size: edge of the black square; y: to the left of the middle of the board, seen by the robot; z: centre above the floor
+  markers: [{id: 0, size: 0.16, y: 0.0, z: 0.30}]
+  # Where the body is when the robot lies on the dock and charges, and how it moves while it lies down [m, m, deg].
+  # Both are measured by the teach procedure (docs/go2-docking.md). These are the values of the simulation.
+  docked: [-0.75, 0.0, 0.0]
+  lie_shift: [-0.047, 0.0, 0.0]
+
+battery: {low: 25, resume: 80}  # [%] below `low` it goes to the dock, at `resume` it goes on with the mission
+
+steps:
+  - undock
+  - goto: [4.0, 1.5]
+  - goto: [6.5, -2.0, 90]  # with a heading [deg]
+  - wait: 3                # [s]
+  - goto: [3.5, -1.5]
+  - dock
+  - charge: 65             # until 65 %

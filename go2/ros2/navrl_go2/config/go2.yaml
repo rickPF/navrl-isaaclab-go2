@@ -1,0 +1,62 @@
+# Go2 with a Mid-360 on its back and a D435i in front of its head. All mounts: x (forward), y (left), z (up) [m], roll,
+# pitch, yaw [deg] in the frame of the body, whose origin is the middle of the trunk. A positive pitch looks down.
+# MEASURE THEM ON YOUR ROBOT. These are the values of the simulation.
+navrl:
+  ros__parameters:
+    # Limits
+    v_max: 1.0           # forwards [m/s]
+    v_side: 0.6          # sideways and backwards [m/s]
+    v_unseen: 0.25       # to where no sensor has seen the floor yet, for example when it turns to a goal behind it [m/s]
+    yaw_rate_max: 1.0    # [rad/s]
+    goal_tolerance: 0.3  # [m]
+    slow_without_camera: 1.0  # speed limit while the camera gives no data [m/s]. If the lidar is mounted level, use 0.4
+
+    lidar:
+      enabled: true
+      format: pointcloud2     # or livox, for livox_ros_driver2/CustomMsg (FAST-LIO needs that one)
+      registered: false       # true: the points are in the frame of the odometry (/registered_scan, /cloud_registered)
+      mount: [0.161, 0.0, 0.123, 0.0, 13.0, 0.0]
+    camera:
+      enabled: true
+      mount: [0.345, 0.0, 0.03, 0.0, 10.0, 0.0]  # of the depth image
+      min_range: 0.25         # [m]
+      max_range: 3.5          # farther, the depth of the D435i is too noisy [m]
+
+    # Where the odometry is measured. FAST-LIO gives the pose of the IMU in the Mid-360, 4.5 cm below the middle of its optics.
+    odometry:
+      mount: [0.162, 0.023, 0.078, 0.0, 13.0, 0.0]
+      # true: the odometry is zero when it starts, as in FAST-LIO, so its frame is tilted like the sensor. The robot must
+      # stand on a level floor at that moment. false: its z axis points up.
+      starts_at_zero: true
+    # Gyroscope of the Mid-360. It fills the gaps of an odometry with 10 poses per second.
+    imu:
+      enabled: true
+      mount: [0.162, 0.023, 0.078, 0.0, 13.0, 0.0]
+
+    map:
+      h_min: 0.10             # lower things can be stepped on or over [m]
+      h_max: 0.60             # the robot walks under higher things [m]
+    floor:
+      stand_height: 0.32      # of the middle of the trunk above the floor [m]
+    shield:
+      margin: 0.05            # distance to static obstacles [m]
+      margin_moving: 0.15     # distance to moving obstacles [m]
+      # On its way to a goal, the robot takes only velocities after which it could still get out of everybody's way. 0: it
+      # does not look for this.
+      exit_time: 0.5          # the time from the command until it would turn to the way out [s]
+      # Somebody who has stopped near the robot or has just started to walk may become this fast. 0: this is not expected.
+      usual_speed: 1.0        # [m/s]
+      stand_time: 3.0         # who has stood for longer is expected to stay [s]
+    step_aside: true          # while it waits, docks or leaves its dock: gets out of the way of people who would walk into it
+
+mission:
+  ros__parameters:
+    colour:
+      mount: [0.345, 0.015, 0.03, 0.0, 10.0, 0.0]  # of the colour image: 15 mm to the left of the depth image
+    image_rate: 10.0          # images per second in which markers are looked for
+
+go2_bridge:
+  ros__parameters:
+    timeout: 0.3              # without cmd_vel for this long the robot stops [s]
+    limit: {forward: 1.2, side: 0.8, turn: 1.5}
+    charging_current: 0.3     # above this battery current the robot is charging [A]

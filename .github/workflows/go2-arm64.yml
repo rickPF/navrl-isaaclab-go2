@@ -1,0 +1,37 @@
+# Builds the software of the Go2 on an arm64 machine, as the Jetson Orin is one, runs its tests, measures the computing
+# time and lets the simulated robot do a whole mission, once with FAST-LIO and once with the programs of CMU. Started by hand
+# only: it takes minutes of GitHub Actions.
+name: go2 on arm64
+on:
+  workflow_dispatch:
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image for the robot
+        run: docker build -t navrl-go2 -f go2/docker/Dockerfile --target robot .
+      - name: Image with the simulation
+        run: docker build -t navrl-go2:sim -f go2/docker/Dockerfile --target sim .
+      - name: Tests
+        run: |
+          docker run --rm navrl-go2:sim python3 -m pytest -q tests
+          docker run --rm navrl-go2:sim python3 -m sim.batch --kinds mixed --n 2 --jobs 2 "both sensors=both"
+      - name: Computing time and memory
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|max MHz|BogoMIPS"
+          docker run --rm navrl-go2 ros2 run navrl_go2 navrl_bench
+      - name: A mission over ROS topics, with FAST-LIO
+        run: docker run --rm --memory 4g -e MEMORY=1 navrl-go2:sim docker/closed_loop.sh --seed 1 --interface livox --limit 150
+  cmu:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image with the simulation and the programs of CMU
+        run: |
+          docker build -t navrl-go2:sim -f go2/docker/Dockerfile --target sim .
+          docker build -t navrl-go2:cmu -f go2/cmu/Dockerfile go2/cmu
+      - name: A mission over ROS topics, with the SLAM and the route planner of CMU
+        run: docker run --rm --memory 4g -e MEMORY=1 -e ROUTE=1 navrl-go2:cmu docker/closed_loop.sh --seed 3 --interface utlidar --furniture --limit 150

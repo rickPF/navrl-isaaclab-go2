@@ -1,0 +1,14 @@
+# D435i. 424 x 240 gives a shorter minimum distance than 848 x 480, and the navigation does not need more pixels. The
+# colour image is only for the markers of the dock. The infrared projector stays on: it helps on plain walls and floors.
+/**:
+  ros__parameters:
+    enable_color: true
+    enable_depth: true
+    enable_infra1: false
+    enable_infra2: false
+    enable_gyro: false
+    enable_accel: false
+    depth_module.depth_profile: 424x240x15
+    rgb_camera.color_profile: 848x480x15
+    align_depth.enable: false
+    pointcloud.enable: false

@@ -1,0 +1,129 @@
+test,slam,route_planner,people,furniture,seed,outcome,hit,time_s,charged,attempts_of_each_docking,largest_y_cm,closest_to_waypoints_cm,position_error_cm,largest_position_error_cm
+building,FAST-LIO,yes,nobody,no,1,done,,125.9,1,1,1.2,32,2.4,6.5
+building,FAST-LIO,yes,nobody,no,2,done,,127.1,1,1,1.1,37,3.9,11.4
+building,FAST-LIO,yes,nobody,no,3,done,,130.4,1,1,0.3,32,2.5,7.7
+building,FAST-LIO,yes,nobody,no,4,done,,133.4,1,1,0.5,21,1.9,6.5
+building,FAST-LIO,yes,nobody,no,5,done,,122.5,1,1,0.4,33,2.2,7.4
+building,FAST-LIO,yes,nobody,no,6,done,,122.4,1,1,0.7,34,2.2,6.0
+building,FAST-LIO,yes,nobody,no,7,done,,125.4,1,1,0.4,24,2.7,6.1
+building,FAST-LIO,yes,nobody,no,8,done,,125.6,1,1,0.9,25,1.9,5.6
+building,FAST-LIO,no,nobody,no,1,done,,188.6,1,1,1.2,539,1.2,6.0
+building,FAST-LIO,no,nobody,no,2,fall,,48.6,0,,,694,1.3,5.5
+building,FAST-LIO,no,nobody,no,3,done,,189.7,1,1,0.4,572,1.2,5.5
+building,FAST-LIO,no,nobody,no,4,done,,186.0,1,1,1.1,638,1.5,6.9
+building,FAST-LIO,no,nobody,no,5,done,,189.1,1,1,0.4,513,1.4,5.9
+building,FAST-LIO,no,nobody,no,6,done,,189.3,1,1,0.4,552,1.4,5.9
+building,FAST-LIO,no,nobody,no,7,done,,186.1,1,1,0.1,547,1.4,7.0
+building,FAST-LIO,no,nobody,no,8,done,,185.6,1,1,0.1,542,1.9,6.4
+building,CMU,yes,nobody,no,1,timeout,,257.5,0,,,17,181.6,777.4
+building,CMU,yes,nobody,no,2,done,,144.8,1,1,1.0,63,40.3,79.0
+building,CMU,yes,nobody,no,3,done,,163.9,1,1,0.6,36,286.1,335.3
+building,CMU,yes,nobody,no,4,collision,pillar,200.0,0,,,52,389.0,731.8
+building,CMU,yes,nobody,no,5,done,,137.1,1,1,0.4,41,75.4,119.9
+building,CMU,yes,nobody,no,6,done,,137.0,1,1,1.2,14,8.4,29.1
+building,CMU,yes,nobody,no,7,done,,188.7,1,1,0.3,36,229.2,277.9
+building,CMU,yes,nobody,no,8,done,,135.5,1,1,0.5,59,31.6,64.2
+building,CMU,yes,nobody,no,1,collision,wall,174.6,0,,,210,110.9,239.2
+building,CMU,yes,nobody,no,2,timeout,,257.5,0,,,281,294.3,710.4
+building,CMU,yes,nobody,no,3,fall,,110.8,0,,,20,8.2,40.1
+building,CMU,yes,nobody,no,4,done,,131.2,1,1,0.5,18,15.9,49.5
+building,CMU,yes,nobody,no,5,done,,139.5,1,1,0.9,9,50.9,76.2
+building,CMU,yes,nobody,no,6,done,,172.9,1,1,0.6,149,265.1,469.5
+building,CMU,yes,nobody,no,7,timeout,,257.5,0,,,482,122.2,386.2
+building,CMU,yes,nobody,no,8,done,,181.7,1,1,0.3,329,254.3,766.8
+building,CMU,yes,nobody,yes,1,done,,201.4,1,1,0.5,381,102.6,350.8
+building,CMU,yes,nobody,yes,2,done,,221.6,1,1,0.0,7,135.3,413.2
+building,CMU,yes,nobody,yes,3,done,,141.2,1,1,0.6,9,6.7,18.1
+building,CMU,yes,nobody,yes,4,fall,,35.6,0,,,384,2.4,7.6
+building,CMU,yes,nobody,yes,5,done,,205.5,1,1,0.5,420,275.5,604.6
+building,CMU,yes,nobody,yes,6,collision,wall,79.1,0,,,469,22.7,111.3
+building,CMU,yes,nobody,yes,7,fall,,33.9,0,,,417,2.7,9.2
+building,CMU,yes,nobody,yes,8,done,,192.9,1,1,1.7,445,108.5,422.8
+building,CMU,yes,nobody,yes,1,done,,145.7,1,1,0.4,6,7.0,73.5
+building,CMU,yes,nobody,yes,2,collision,low,163.0,0,,,13,14.0,49.7
+building,CMU,yes,nobody,yes,3,done,,198.0,1,1,0.6,40,69.9,304.3
+building,CMU,yes,nobody,yes,4,fall,,102.2,0,,,33,68.2,144.8
+building,CMU,yes,nobody,yes,5,fall,,76.0,0,,,13,8.2,17.9
+building,CMU,yes,nobody,yes,6,done,,144.6,1,1,0.5,11,5.3,33.5
+building,CMU,yes,nobody,yes,7,done,,146.9,1,1,0.6,8,4.9,14.1
+building,CMU,yes,nobody,yes,8,done,,181.2,1,1,1.9,326,169.1,317.8
+building,CMU,yes,nobody,yes,1,timeout,,197.5,0,,,15,126.5,478.3
+building,CMU,yes,nobody,yes,2,done,,151.3,1,1,1.4,11,10.5,85.9
+building,CMU,yes,nobody,yes,3,done,,143.7,1,1,0.4,15,6.8,21.1
+building,CMU,yes,nobody,yes,4,done,,145.4,1,1,1.7,7,8.6,19.8
+building,CMU,yes,nobody,yes,5,fall,,34.9,0,,,483,2.8,10.2
+building,CMU,yes,nobody,yes,6,done,,142.7,1,1,0.6,6,7.9,22.5
+building,CMU,yes,nobody,yes,7,done,,166.3,1,1,0.6,31,18.9,104.7
+building,CMU,yes,nobody,yes,8,done,,191.9,1,1,1.2,400,218.9,529.5
+building_no_reset,CMU,yes,nobody,no,1,done,,187.6,1,1,0.6,28,132.6,307.8
+building_no_reset,CMU,yes,nobody,no,2,collision,low,145.7,0,,,93,95.7,354.1
+building_no_reset,CMU,yes,nobody,no,3,done,,134.4,1,1,0.6,92,46.9,99.4
+building_no_reset,CMU,yes,nobody,no,4,done,,222.7,1,1,0.5,6,99.2,374.6
+building_no_reset,CMU,yes,nobody,no,5,done,,130.7,1,1,0.4,81,200.8,301.5
+building_no_reset,CMU,yes,nobody,no,6,done,,143.7,1,1,0.8,18,64.5,97.7
+building_no_reset,CMU,yes,nobody,no,7,timeout,,257.5,0,,,14,276.4,560.0
+building_no_reset,CMU,yes,nobody,no,8,timeout,,257.5,0,,,448,237.5,543.7
+building_no_reset,CMU,yes,nobody,no,1,timeout,,257.5,0,,,73,152.4,292.2
+building_no_reset,CMU,yes,nobody,no,2,collision,pillar,188.1,0,,,5,440.5,716.0
+building_no_reset,CMU,yes,nobody,no,3,fall,,131.0,0,,,457,110.4,382.1
+building_no_reset,CMU,yes,nobody,no,4,fall,,110.7,0,,,17,88.4,290.5
+building_no_reset,CMU,yes,nobody,no,5,timeout,,257.5,0,,,34,273.9,511.1
+building_no_reset,CMU,yes,nobody,no,6,fall,,114.7,0,,,69,32.8,60.6
+building_no_reset,CMU,yes,nobody,no,7,collision,wall,206.0,0,,,51,487.8,604.0
+building_no_reset,CMU,yes,nobody,no,8,fall,,239.8,0,,,370,312.8,737.1
+docks,CMU,no,nobody,no,10,timeout,,122.5,4,1 1 1 1,1.2,66,1.9,11.5
+docks,CMU,no,nobody,no,20,timeout,,122.5,4,1 1 1 1,0.9,66,2.0,10.5
+docks,CMU,no,nobody,yes,21,timeout,,122.5,4,1 1 1 1,1.2,65,1.6,7.8
+docks,CMU,no,nobody,yes,11,timeout,,122.5,4,1 1 1 1,1.2,66,1.4,10.3
+docks,CMU,no,nobody,no,12,timeout,,122.5,5,1 1 1 1 1,1.5,65,2.9,11.2
+docks,CMU,no,nobody,yes,13,timeout,,122.5,5,1 1 1 1,1.1,65,1.8,6.7
+docks,CMU,no,nobody,no,14,timeout,,122.5,4,1 1 1 1,1.9,64,1.8,9.9
+docks,CMU,no,nobody,yes,15,timeout,,122.5,4,1 1 1 1,1.4,65,1.4,6.7
+docks,CMU,no,nobody,no,16,timeout,,122.5,4,1 1 1 1,1.2,64,30.1,42.2
+docks,CMU,no,nobody,yes,17,timeout,,122.5,4,1 1 1 1,1.1,66,1.3,6.3
+docks,CMU,no,nobody,no,18,timeout,,122.5,4,1 1 1 1,1.4,66,1.7,8.9
+docks,CMU,no,nobody,yes,19,timeout,,122.5,4,1 1 1 1,2.2,62,1.5,6.5
+docks,CMU,no,nobody,no,10,timeout,,122.5,5,1 1 1 1 1,1.1,66,2.0,10.7
+docks,CMU,no,nobody,no,20,timeout,,122.5,4,1 1 1 1,1.6,66,2.0,11.1
+docks,CMU,no,nobody,yes,21,timeout,,122.5,5,1 1 1 1 1,1.2,62,1.7,7.9
+docks,CMU,no,nobody,yes,11,timeout,,122.5,5,1 1 1 1 1,1.3,66,1.3,6.1
+docks,CMU,no,nobody,no,12,timeout,,122.5,4,1 1 1 1,1.3,65,44.9,76.2
+docks,CMU,no,nobody,yes,13,timeout,,122.5,4,1 1 1 1,1.4,62,1.6,5.9
+docks,CMU,no,nobody,no,14,timeout,,122.5,4,1 1 1 1,1.1,66,1.8,9.7
+docks,CMU,no,nobody,yes,15,timeout,,122.5,3,1 1 1,0.8,65,1.2,6.5
+docks,CMU,no,nobody,no,16,timeout,,122.5,5,1 1 1 1 1,1.3,65,5.1,19.9
+docks,CMU,no,nobody,yes,17,timeout,,122.5,4,1 1 1 1,1.2,64,1.2,6.6
+docks,CMU,no,nobody,no,18,timeout,,122.5,4,1 1 1 1,2.0,66,1.7,7.2
+docks,CMU,no,nobody,yes,19,timeout,,122.5,3,1 1 1,0.5,64,1.4,5.9
+rooms,FAST-LIO,yes,do not look,no,11,done,,74.0,1,1,0.1,20 17 12,1.1,4.0
+rooms,FAST-LIO,yes,do not look,no,12,done,,61.3,1,1,0.4,20 3 2,1.0,3.6
+rooms,FAST-LIO,yes,do not look,no,13,done,,66.8,1,1,0.8,26 12 3,0.9,3.5
+rooms,FAST-LIO,yes,do not look,no,14,done,,63.8,1,1,0.0,26 4 6,0.9,4.9
+rooms,FAST-LIO,yes,wait,no,15,done,,65.6,1,1,0.2,20 25 17,1.1,4.2
+rooms,FAST-LIO,yes,wait,no,16,done,,78.8,1,1,1.3,19 20 21,1.3,5.5
+rooms,FAST-LIO,yes,wait,no,17,done,,60.8,1,1,0.5,23 21 16,1.1,4.5
+rooms,FAST-LIO,yes,wait,no,18,done,,56.0,1,1,2.1,31 2 3,1.2,3.9
+rooms,CMU,no,nobody,no,0,collision,pole,28.1,0,,,13 29 163,3.3,12.4
+rooms,CMU,no,wait,no,10,done,,81.8,1,1,0.7,23 6 12,2.7,11.0
+rooms,CMU,no,do not look,yes,11,collision,person walked into it,6.4,0,,,269 514 230,1.0,3.3
+rooms,CMU,no,wait,yes,1,done,,67.3,1,1,1.8,14 34 34,3.5,13.8
+rooms,CMU,no,do not look,no,2,collision,person walked into it,16.0,0,,,31 422 211,2.5,10.0
+rooms,CMU,no,nobody,yes,3,done,,57.8,1,1,0.0,22 18 17,3.0,8.6
+rooms,CMU,no,wait,no,4,done,,72.1,1,1,1.1,14 11 19,3.3,12.2
+rooms,CMU,no,do not look,yes,5,done,,60.8,1,1,1.5,19 28 34,4.6,12.7
+rooms,CMU,no,nobody,no,6,done,,63.8,1,1,0.8,8 24 8,2.5,9.6
+rooms,CMU,no,wait,yes,7,done,,57.8,1,1,0.3,19 33 15,3.5,11.1
+rooms,CMU,no,do not look,no,8,done,,65.6,1,1,0.9,18 19 20,5.2,14.9
+rooms,CMU,no,nobody,yes,9,done,,59.6,1,1,0.8,25 17 7,2.6,10.4
+rooms,CMU,yes,nobody,yes,21,done,,61.3,1,1,0.8,26 33 1,3.1,9.1
+rooms,CMU,yes,wait,yes,22,done,,66.8,1,1,0.8,24 26 4,3.7,10.7
+rooms,CMU,yes,do not look,yes,23,collision,person,11.0,0,,,203 452 190,1.5,5.9
+rooms,CMU,yes,nobody,yes,24,done,,57.1,1,1,0.5,10 5 17,2.5,9.3
+rooms,CMU,yes,wait,yes,25,done,,63.8,1,1,0.4,24 28 29,1.9,7.2
+rooms,CMU,yes,do not look,yes,26,done,,65.6,1,1,0.5,13 42 28,4.5,14.3
+rooms,CMU,yes,nobody,yes,21,done,,68.6,1,1,0.1,14 27 1,3.2,9.9
+rooms,CMU,yes,wait,yes,22,done,,67.3,1,1,1.8,21 35 39,3.9,15.6
+rooms,CMU,yes,do not look,yes,23,collision,person,10.9,0,,,176 439 192,1.4,8.5
+rooms,CMU,yes,nobody,yes,24,done,,58.3,1,1,0.4,11 11 11,2.0,7.6
+rooms,CMU,yes,wait,yes,25,done,,65.0,1,1,0.2,19 24 17,2.5,9.7
+rooms,CMU,yes,do not look,yes,26,done,,70.3,1,1,2.0,31 2 24,4.3,15.0

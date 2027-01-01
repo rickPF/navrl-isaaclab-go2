@@ -1,0 +1,8 @@
+# Leaves the dock and comes back, again and again, for ros_robot.py: how well does docking work with another SLAM?
+frame: dock
+dock:
+  markers: [{id: 0, size: 0.16, y: 0.0, z: 0.30}]
+  docked: [-0.75, 0.0, 0.0]
+  lie_shift: [-0.047, 0.0, 0.0]
+repeat: 12
+steps: [undock, dock]

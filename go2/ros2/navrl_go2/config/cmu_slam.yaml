@@ -1,0 +1,30 @@
+# What is different from go2.yaml if the odometry and the points come from the SLAM of CMU's autonomy_stack_go2, which uses
+# the robot's own lidar (cmu_slam:=true). go2.launch.py reads this file after the other one.
+navrl:
+  ros__parameters:
+    lidar:
+      format: pointcloud2
+      registered: true        # the points of /registered_scan are in the frame of the odometry
+      # It hangs in the head of the robot, sees half a sphere below it, and is tilted: in front, its view ends 15 degrees
+      # above the horizon, at the sides at the horizon. The plane in which it ends counts as its equator here.
+      mount: [0.289, 0.0, -0.047, 0.0, -15.1, 0.0]
+      view_up: -3.0           # the upper end of its view above the equator, with some reserve [deg]
+    odometry:
+      mount: [0.282, -0.015, 0.007, 0.0, 0.0, 0.0]  # of the pose that the SLAM gives: the lidar's IMU, with level axes
+      starts_at_zero: false   # goals are in the frame of the SLAM
+      # Its stamps are ahead of the clock of this computer (by 0.07 s in the simulation): it takes the time when it gets the
+      # first points for the time of their measurement. So navrl_node measures the difference. It assumes that no pose
+      # arrives sooner than this after its measurement [s].
+      latency: 0.02
+    imu:
+      enabled: false          # the SLAM gives a pose for each point
+    tracker:
+      # Points of the lidar below this height do not count as motion [m]. The default is 0.35. But this lidar sees no more than
+      # the legs of people beside the robot, and it does not see people behind it at all.
+      lidar_min_height: 0.12
+
+mission:
+  ros__parameters:
+    # When the robot looks at its dock, this lidar sees little more than the floor and the wall, and the position along the
+    # wall is wrong by 10 cm and more. While it docks, the robot counts on its own steps in this direction.
+    own_steps: true

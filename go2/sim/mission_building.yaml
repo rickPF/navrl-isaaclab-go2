@@ -1,0 +1,10 @@
+# From the dock to the second room and back, for ros_robot.py --building.
+frame: dock
+dock:
+  markers: [{id: 0, size: 0.16, y: 0.0, z: 0.30}]
+  docked: [-0.75, 0.0, 0.0]
+  lie_shift: [-0.047, 0.0, 0.0]
+steps:
+  - undock
+  - goto: [24.5, 0.0]
+  - dock

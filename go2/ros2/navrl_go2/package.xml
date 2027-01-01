@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>navrl_go2</name>
+  <version>0.1.0</version>
+  <description>NavRL's navigation policy on a Unitree Go2 with a Livox Mid-360 and a RealSense D435i, with docking.</description>
+  <maintainer email="user@example.com">navrl_go2</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <build_depend>eigen</build_depend>
+  <depend>rclcpp</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+  <!-- Built only if they are there: unitree_api and unitree_go (go2_bridge), livox_ros_driver2 (its own point format). -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
